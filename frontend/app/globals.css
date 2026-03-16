@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #09090b;
+  --color-foreground: #fafafa;
+  --color-primary: #10b981;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #3b82f6;
+  --color-accent: #f43f5e;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  :root {
+    --background: #09090b;
+    --foreground: #fafafa;
+    --primary: #10b981;
+    --secondary: #3b82f6;
+    --accent: #f43f5e;
+    --neon-green: #39ff14;
+    --neon-blue: #00f3ff;
+    --neon-purple: #b026ff;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.1);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(16, 185, 129, 0.05), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.05), transparent 25%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .neon-text-green {
+    text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green), 0 0 30px var(--primary);
+  }
+
+  .neon-text-blue {
+    text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 0 0 30px var(--secondary);
+  }
+
+  .neon-border-green {
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.5), inset 0 0 10px rgba(57, 255, 20, 0.2);
+    border-color: rgba(57, 255, 20, 0.8);
+  }
+
+  .crt-overlay {
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+  }
+
+  .glitch-effect {
+    position: relative;
+    color: white;
+  }
+  
+  .glitch-effect::before,
+  .glitch-effect::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+  }
+
+  .glitch-effect::before {
+    left: 2px;
+    text-shadow: -1px 0 red;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+  }
+
+  .glitch-effect::after {
+    left: -2px;
+    text-shadow: -1px 0 blue;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+  }
+
+  .animate-pulse-fast {
+    animation: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(4px, 9999px, 86px, 0); }
+  5% { clip: rect(66px, 9999px, 52px, 0); }
+  10% { clip: rect(63px, 9999px, 92px, 0); }
+  15% { clip: rect(81px, 9999px, 66px, 0); }
+  20% { clip: rect(66px, 9999px, 86px, 0); }
+  25% { clip: rect(31px, 9999px, 87px, 0); }
+  30% { clip: rect(43px, 9999px, 61px, 0); }
+  35% { clip: rect(78px, 9999px, 5px, 0); }
+  40% { clip: rect(71px, 9999px, 62px, 0); }
+  45% { clip: rect(41px, 9999px, 19px, 0); }
+  50% { clip: rect(35px, 9999px, 20px, 0); }
+  55% { clip: rect(3px, 9999px, 25px, 0); }
+  60% { clip: rect(93px, 9999px, 80px, 0); }
+  65% { clip: rect(100px, 9999px, 2px, 0); }
+  70% { clip: rect(73px, 9999px, 93px, 0); }
+  75% { clip: rect(24px, 9999px, 32px, 0); }
+  80% { clip: rect(95px, 9999px, 18px, 0); }
+  85% { clip: rect(91px, 9999px, 39px, 0); }
+  90% { clip: rect(7px, 9999px, 99px, 0); }
+  95% { clip: rect(11px, 9999px, 15px, 0); }
+  100% { clip: rect(90px, 9999px, 96px, 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip: rect(76px, 9999px, 78px, 0); }
+  5% { clip: rect(40px, 9999px, 8px, 0); }
+  10% { clip: rect(13px, 9999px, 25px, 0); }
+  15% { clip: rect(64px, 9999px, 2px, 0); }
+  20% { clip: rect(81px, 9999px, 31px, 0); }
+  25% { clip: rect(26px, 9999px, 22px, 0); }
+  30% { clip: rect(87px, 9999px, 7px, 0); }
+  35% { clip: rect(82px, 9999px, 62px, 0); }
+  40% { clip: rect(76px, 9999px, 7px, 0); }
+  45% { clip: rect(59px, 9999px, 55px, 0); }
+  50% { clip: rect(35px, 9999px, 4px, 0); }
+  55% { clip: rect(54px, 9999px, 35px, 0); }
+  60% { clip: rect(56px, 9999px, 46px, 0); }
+  65% { clip: rect(3px, 9999px, 39px, 0); }
+  70% { clip: rect(11px, 9999px, 38px, 0); }
+  75% { clip: rect(6px, 9999px, 9px, 0); }
+  80% { clip: rect(56px, 9999px, 33px, 0); }
+  85% { clip: rect(21px, 9999px, 61px, 0); }
+  90% { clip: rect(28px, 9999px, 89px, 0); }
+  95% { clip: rect(35px, 9999px, 12px, 0); }
+  100% { clip: rect(69px, 9999px, 57px, 0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Custom Scrollbar for Hacker Vibe */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
